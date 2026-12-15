@@ -175,7 +175,10 @@ function formatPrice(price) {
 }
 
 
+let inventoryRequest = 0;
+
 async function loadAnimals() {
+  const requestId = ++inventoryRequest;
 
   const container =
     document.getElementById("animals-container");
@@ -191,9 +194,9 @@ async function loadAnimals() {
       `${SUPABASE_URL}/rest/v1/public_available_animals?select=*&order=created_at.desc`,
 
       {
+        cache: "no-store",
         headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`
+          apikey: SUPABASE_KEY
         }
       }
 
@@ -211,9 +214,11 @@ async function loadAnimals() {
 
 
     const animals = await response.json();
+    if (requestId !== inventoryRequest) return;
 
 
     if (!Array.isArray(animals) || animals.length === 0) {
+      container.replaceChildren();
 
       status.textContent =
         "No animals are currently listed as available.";
@@ -357,7 +362,8 @@ async function loadAnimals() {
   }
 
   catch (error) {
-
+    if (requestId !== inventoryRequest) return;
+    container.replaceChildren();
     console.error(
       "DLZ_EXOTICS animal loading error:",
       error
@@ -371,8 +377,47 @@ async function loadAnimals() {
 }
 
 
-loadAnimals();
-
+const CLOCK_DISCOVERY_MS = 15000;
+let boundaryTimer;
+let clockRunning;
+let nextBoundary = null;
+async function syncInventoryClock() {
+  if (document.hidden || clockRunning) return;
+  clockRunning = true;
+  const requestedAt = performance.now();
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/inventory_refresh_clock`, {
+      method: "POST",
+      cache: "no-store",
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({audience:"public"})
+    });
+    if (!response.ok) return;
+    const data = await response.json();
+    const serverNow = Date.parse(data?.server_now);
+    if (!Number.isFinite(serverNow)) return;
+    const due = Date.parse(data?.next_change_at);
+    const previousBoundary = nextBoundary;
+    clearTimeout(boundaryTimer);
+    nextBoundary = Number.isFinite(due) ? due : null;
+    if (previousBoundary !== null && previousBoundary <= serverNow && previousBoundary !== nextBoundary) void loadAnimals();
+    if (nextBoundary !== null) {
+      const latency = performance.now() - requestedAt;
+      const delay = Math.max(0, nextBoundary - serverNow - latency / 2 + 25);
+      if (delay <= 2147483647) boundaryTimer = setTimeout(() => syncInventoryClock(), Math.max(25,delay));
+    }
+  } catch {
+    // The current inventory page should still work before this RPC is deployed.
+  } finally {
+    clockRunning = false;
+  }
+}
+void loadAnimals();
+void syncInventoryClock();
+setInterval(syncInventoryClock, CLOCK_DISCOVERY_MS);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { void loadAnimals(); void syncInventoryClock(); }
+});
 </script>
 
 
