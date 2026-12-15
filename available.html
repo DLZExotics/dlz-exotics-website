@@ -7,6 +7,17 @@
   <title>Available Animals | DLZ_EXOTICS</title>
 
   <link rel="stylesheet" href="assets/style.css">
+<style>
+.photo-trigger{display:block;position:relative;width:100%;border:0;padding:0;background:#131813;color:#fff;text-align:left;cursor:zoom-in}
+.photo-trigger:focus-visible,#listing-gallery button:focus-visible{outline:3px solid #f5df8c;outline-offset:2px}
+.photo-count{position:absolute;right:.65rem;bottom:.65rem;padding:.35rem .55rem;border-radius:5px;background:#161916;color:#fff;font-size:.8rem}
+#listing-gallery{box-sizing:border-box;width:min(95vw,900px);max-height:95vh;max-height:95dvh;padding:1rem;border:1px solid #686d64;border-radius:14px;background:#171a17;color:#fff;text-align:center}
+#listing-gallery::backdrop{background:#000c}
+#listing-gallery-image{display:block;width:100%;height:min(66vh,650px);height:min(58dvh,650px);object-fit:contain;pointer-events:none}
+.gallery-controls{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem;margin-top:.6rem}
+#listing-gallery button{padding:.45rem .75rem;min-height:44px;cursor:pointer}
+#listing-gallery button[hidden]{display:none}
+</style>
 </head>
 
 <body>
@@ -131,6 +142,16 @@
 </footer>
 
 
+<dialog id="listing-gallery" aria-labelledby="listing-gallery-title">
+  <button id="listing-gallery-close" type="button" autofocus>Close</button>
+  <h2 id="listing-gallery-title"></h2>
+  <div class="gallery-controls">
+    <button id="listing-gallery-prev" type="button" aria-label="Previous photo">Previous</button>
+    <span id="listing-gallery-count" role="status"></span>
+    <button id="listing-gallery-next" type="button" aria-label="Next photo">Next</button>
+  </div>
+  <img id="listing-gallery-image" alt="">
+</dialog>
 <script>
 
 const SUPABASE_URL =
@@ -174,6 +195,66 @@ function formatPrice(price) {
   return "$" + value;
 }
 
+
+
+const gallery = document.getElementById("listing-gallery");
+const galleryImage = document.getElementById("listing-gallery-image");
+const galleryClose = document.getElementById("listing-gallery-close");
+const galleryPrev = document.getElementById("listing-gallery-prev");
+const galleryNext = document.getElementById("listing-gallery-next");
+let visiblePhotos = [];
+let activeGallery = null;
+let galleryIndex = 0;
+
+function listingPhotos(animal) {
+  const urls = [animal.image_url, ...(Array.isArray(animal.image_urls) ? animal.image_urls : [])];
+  const safeUrls = urls.flatMap((photo) => {
+    if (typeof photo !== "string") return [];
+    try {
+      const url = new URL(photo.trim());
+      return url.protocol === "https:" && !url.username && !url.password ? [url.href] : [];
+    } catch { return []; }
+  });
+  return [...new Set(safeUrls)];
+}
+
+function showGalleryPhoto() {
+  const {photos, name} = activeGallery;
+  galleryImage.src = photos[galleryIndex];
+  galleryImage.alt = name + ", photo " + (galleryIndex + 1);
+  document.getElementById("listing-gallery-count").textContent =
+    (galleryIndex + 1) + " of " + photos.length;
+  galleryPrev.hidden = galleryNext.hidden = photos.length < 2;
+}
+
+function stepGallery(delta) {
+  if (!activeGallery) return;
+  galleryIndex = (galleryIndex + delta + activeGallery.photos.length) % activeGallery.photos.length;
+  showGalleryPhoto();
+}
+
+document.getElementById("animals-container").addEventListener("click", (event) => {
+  const trigger = event.target.closest("button[data-gallery-index]");
+  if (!trigger) return;
+  activeGallery = visiblePhotos[Number(trigger.dataset.galleryIndex)];
+  if (!activeGallery?.photos.length) return;
+  document.getElementById("listing-gallery-title").textContent = activeGallery.name;
+  galleryIndex = 0;
+  showGalleryPhoto();
+  gallery.showModal();
+});
+galleryClose.addEventListener("click", () => gallery.close());
+galleryPrev.addEventListener("click", () => stepGallery(-1));
+galleryNext.addEventListener("click", () => stepGallery(1));
+gallery.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  stepGallery(event.key === "ArrowLeft" ? -1 : 1);
+});
+gallery.addEventListener("close", () => {
+  galleryImage.removeAttribute("src");
+  activeGallery = null;
+});
 
 let inventoryRequest = 0;
 
@@ -230,7 +311,8 @@ async function loadAnimals() {
     status.textContent = "";
 
 
-    container.innerHTML = animals.map((animal) => {
+    visiblePhotos = [];
+    container.innerHTML = animals.map((animal, animalIndex) => {
 
       const animalName =
         animal.name ||
@@ -238,16 +320,14 @@ async function loadAnimals() {
         "Available Ball Python";
 
 
-      const image = animal.image_url
-        ? `
-          <img
-            class="snake-photo"
-            src="${escapeHtml(animal.image_url)}"
-            alt="${escapeHtml(animalName)}"
-            loading="lazy"
-          >
-        `
-        : "";
+      const photos = listingPhotos(animal);
+      visiblePhotos[animalIndex] = {photos, name: animalName};
+      const image = photos.length ? `
+        <button class="photo-trigger" type="button" data-gallery-index="${animalIndex}"
+          aria-label="View photos of ${escapeHtml(animalName)}">
+          <img class="snake-photo" src="${escapeHtml(photos[0])}" alt="${escapeHtml(animalName)}" loading="lazy">
+          <span class="photo-count">${photos.length === 1 ? "View photo" : photos.length + " photos"}</span>
+        </button>` : "";
 
 
       const sexBadge = animal.sex
