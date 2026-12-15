@@ -1,5 +1,59 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Active Projects | DLZ_EXOTICS</title><link rel="stylesheet" href="assets/style.css"></head><body><header><div class="container nav"><a class="brand" href="index.html"><div class="brand-logo"><img src="assets/logo.webp" alt="DLZ_EXOTICS logo"></div><div><h1>DLZ_EXOTICS</h1><p>Ball Python Projects</p></div></a><nav><a href="index.html" class="">Home</a><a href="available.html" class="">Available</a><a href="projects.html" class="active">Projects</a><a href="about.html" class="">About</a><a href="terms.html" class="">Terms</a><a href="contact.html" class="">Contact</a></nav></div></header><main><section class="page-header"><div class="container"><span class="eyebrow">Active Projects</span><h2>Current breeding projects & clutch updates</h2><p class="lead">Follow the progress of active DLZ_EXOTICS pairings, eggs, and future holdbacks.</p></div></section><section class="container">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Projects | DLZ_EXOTICS</title><link rel="stylesheet" href="assets/style.css"></head><body><header><div class="container nav"><a class="brand" href="index.html"><div class="brand-logo"><img src="assets/logo.webp" alt="DLZ_EXOTICS logo"></div><div><h1>DLZ_EXOTICS</h1><p>Ball Python Projects</p></div></a><nav><a href="index.html" class="">Home</a><a href="available.html" class="">Available</a><a href="projects.html" class="active">Projects</a><a href="about.html" class="">About</a><a href="terms.html" class="">Terms</a><a href="contact.html" class="">Contact</a></nav></div></header><main><section class="page-header"><div class="container"><span class="eyebrow">Breeding Projects</span><h2>Current breeding projects & clutch updates</h2><p class="lead">Follow active and completed DLZ_EXOTICS breeding projects.</p></div></section><section class="container" id="synced-projects" hidden aria-label="Projects linked from the DLZ app"></section><section class="container" id="legacy-projects" aria-label="Earlier project highlights">
 <div class="card"><div class="card-body"><div class="final-badge">Project 1 — Clutch Laid</div><h3>Pied × Orange Dream Pied</h3><p>This project has already produced a clutch of 9 eggs: 8 fertile and 1 unfertile. This pairing is focused on producing strong Pied animals with Orange Dream influence.</p><div class="project-stats"><div class="project-stat"><strong>9</strong><span>Total Eggs</span></div><div class="project-stat"><strong>8</strong><span>Fertile Eggs</span></div><div class="project-stat"><strong>1</strong><span>Unfertile Egg</span></div><div class="project-stat"><strong>Pied</strong><span>Project Focus</span></div></div><div class="badge-row"><span class="badge">Pied</span><span class="badge">Orange Dream Pied</span><span class="badge">Clutch Laid</span><span class="badge">8 Fertile Eggs</span></div><div class="gallery3"><img src="assets/project1a.jpg"><img src="assets/project1b.jpg"><img src="assets/project1c.jpg"></div><p><strong>Status:</strong> Clutch laid and fertile eggs are being monitored.</p></div></div>
 <div class="card" style="margin-top:24px"><div class="card-body"><div class="final-badge">Project 2 — Clutch Laid</div><h3>Spider × Ivory</h3><p>This active project produced a clutch of 6 fertile eggs. This pairing is focused on Ivory / Yellow Belly complex direction with Spider influence.</p><div class="project-stats"><div class="project-stat"><strong>6</strong><span>Fertile Eggs</span></div><div class="project-stat"><strong>Spider</strong><span>Pairing</span></div><div class="project-stat"><strong>Ivory</strong><span>Pairing</span></div><div class="project-stat"><strong>Active</strong><span>Status</span></div></div><div class="badge-row"><span class="badge">Spider</span><span class="badge">Ivory</span><span class="badge">Clutch Laid</span><span class="badge">6 Fertile Eggs</span></div><img class="single-project-image" src="assets/project2.jpg"><p><strong>Status:</strong> Clutch laid and 6 fertile eggs are being monitored.</p></div></div>
 <div class="card" style="margin-top:24px"><div class="card-body"><div class="final-badge">Project 3 — Clutch Laid</div><h3>Banana Pied × Champagne Het Pied</h3><p>This active project produced a clutch of 9 eggs with 1 unfertile egg. This pairing is focused on Pied-based offspring with Banana and Champagne influence.</p><div class="project-stats"><div class="project-stat"><strong>9</strong><span>Total Eggs</span></div><div class="project-stat"><strong>8</strong><span>Fertile Eggs</span></div><div class="project-stat"><strong>1</strong><span>Unfertile Egg</span></div><div class="project-stat"><strong>Pied</strong><span>Project Focus</span></div></div><div class="badge-row"><span class="badge">Banana Pied</span><span class="badge">Champagne Het Pied</span><span class="badge">Clutch Laid</span><span class="badge">8 Fertile Eggs</span></div><div class="gallery2"><img src="assets/project3a.jpg"><img src="assets/project3b.jpg"></div><p><strong>Status:</strong> Clutch laid with 8 fertile eggs being monitored.</p></div></div>
-</section></main><footer>© 2026 DLZ_EXOTICS. Ball python projects, availability, and pricing subject to change.</footer></body></html>
+</section></main><footer>© 2026 DLZ_EXOTICS. Ball python projects, availability, and pricing subject to change.</footer><script>
+const siteEndpoint="https://lglxqupncxrmijeullxk.supabase.co";
+const siteKey="sb_publishable_We0-vISMZQOMlsQVmboksQ_OcaSuPTk";
+const siteProjects=document.getElementById("synced-projects");
+const legacyProjects=document.getElementById("legacy-projects");
+let fetching=false,lastProjects=null;
+function element(kind,value,className){const e=document.createElement(kind);if(value)e.textContent=value;if(className)e.className=className;return e;}
+function drawProjects(rows){
+ const f=document.createDocumentFragment();
+ const titleKey=s=>s.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g,"");
+ const linkedTitles=new Set(rows.map(p=>titleKey(String(p.title||""))));
+ for(const card of legacyProjects.querySelectorAll(".card")) card.hidden=linkedTitles.has(titleKey(card.querySelector("h3")?.textContent||""));
+ legacyProjects.hidden=![...legacyProjects.querySelectorAll(".card")].some(card=>!card.hidden);
+ for(const [state,label] of [["Active","Active Projects"],["Finished","Completed Projects"]]){
+  const matching=rows.filter(p=>p.status===state);
+  if(!matching.length)continue;
+  f.append(element("h2",label));
+  const group=element("div",null,"cards");
+  for(const p of matching){
+   const card=element("article",null,"card"),body=element("div",null,"card-body");
+   body.append(element("span",state==="Finished"?"Completed":"Active","final-badge"),element("h3",p.title||"DLZ Exotics project"));
+   const images=element("div",null,"gallery3");
+   for(const src of Array.isArray(p.image_urls)?p.image_urls:[]){
+    try{
+     const photo=new URL(src);
+     if(photo.protocol!=="https:"||!photo.pathname.startsWith("/storage/v1/object/public/project-images/"))continue;
+     const link=element("a");link.href=photo.href;link.target="_blank";link.rel="noopener noreferrer";
+     const image=element("img");image.src=photo.href;image.loading="lazy";image.alt=p.title+" project photo";
+     link.append(image);images.append(link);
+    }catch{}
+   }
+   if(images.childElementCount)body.append(images);
+   card.append(body);group.append(card);
+  }
+  f.append(group);
+ }
+ siteProjects.replaceChildren(f);siteProjects.hidden=!rows.length;
+}
+async function loadProjects(){
+ if(fetching||document.hidden)return;
+ fetching=true;
+ try{
+  const r=await fetch(siteEndpoint+"/rest/v1/website_project_cards?select=id,title,status,image_urls&order=display_order.asc.nullslast,title.asc,id.asc&limit=100",{cache:"no-store",headers:{apikey:siteKey}});
+  if(!r.ok)throw new Error("Feed unavailable");
+  const rows=await r.json();
+  if(!Array.isArray(rows))throw new Error("Invalid project feed");
+  const signature=JSON.stringify(rows);
+  if(signature!==lastProjects){drawProjects(rows);lastProjects=signature;}
+ }catch{
+  // Keep the existing public highlights available if the new feed is unavailable.
+  if(lastProjects!==null){drawProjects([]);lastProjects=null;}
+ }finally{fetching=false;}
+}
+void loadProjects();setInterval(loadProjects,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)void loadProjects();});
+</script></body></html>
