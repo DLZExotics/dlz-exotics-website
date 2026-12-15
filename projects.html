@@ -25,6 +25,17 @@ const siteEndpoint="https://lglxqupncxrmijeullxk.supabase.co";
 const siteKey="sb_publishable_We0-vISMZQOMlsQVmboksQ_OcaSuPTk";
 const siteProjects=document.getElementById("synced-projects");
 const legacyProjects=document.getElementById("legacy-projects");
+const lightweightPhotos=new Set(["60f7871bcfc8b1de54268a54","eebac7df3073c06d38c489f6","be73cb9403ce2751af028639","19fd93a461a174419d8af2b7","52f1ae01dfdb225986c7b16d","f12e2aa80d945de381203ca5"]);
+async function assignProjectPhoto(image,original){
+ try {
+  const buffer=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(original));
+  const id=Array.from(new Uint8Array(buffer).subarray(0,12),n=>n.toString(16).padStart(2,"0")).join("");
+  image.src=lightweightPhotos.has(id)?"https://app.dlzexotics.com/api/website-project-photo?asset="+id:original;
+ } catch {
+  // Avoid preloading large originals if the browser cannot use the thumbnail lookup.
+  image.alt += " — tap the photo frame to open the original";
+ }
+}
 let fetching=false,lastProjects=null;
 function element(kind,value,className){const e=document.createElement(kind);if(value)e.textContent=value;if(className)e.className=className;return e;}
 function drawProjects(rows){
@@ -47,8 +58,8 @@ function drawProjects(rows){
      const photo=new URL(src);
      if(photo.protocol!=="https:"||!photo.pathname.startsWith("/storage/v1/object/public/project-images/"))continue;
      const link=element("a");link.href=photo.href;link.target="_blank";link.rel="noopener noreferrer";
-     const image=element("img");image.src=photo.href;image.loading="lazy";image.decoding="async";image.alt=p.title+" project photo";
-     link.append(image);images.append(link);
+     const image=element("img");image.loading="lazy";image.decoding="async";image.alt=p.title+" project photo";
+     link.append(image);images.append(link);void assignProjectPhoto(image,photo.href);
     }catch{}
    }
    if(images.childElementCount)body.append(images);
