@@ -1,84 +1,132 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Projects | DLZ_EXOTICS</title><link rel="stylesheet" href="assets/style.css"><style>
-#synced-projects .card, #synced-projects .card-body { min-width:0; }
-#synced-projects .project-photo-grid {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));
-  gap:.65rem; margin-top:.75rem; width:100%; min-width:0;
-}
-#synced-projects .project-photo-grid a {
-  display:block; min-width:0; overflow:hidden; aspect-ratio:4 / 3;
-  border-radius:.6rem; background:#171a17;
-}
-#synced-projects .project-photo-grid a:focus-visible { outline:3px solid #edce72; outline-offset:2px; }
-#synced-projects .project-photo-grid img,
-#legacy-projects .gallery2 img, #legacy-projects .gallery3 img, #legacy-projects .single-project-image {
-  display:block; width:100%; max-width:100%; height:100%; object-fit:contain;
-}
-#legacy-projects .gallery2 img, #legacy-projects .gallery3 img, #legacy-projects .single-project-image {
-  height:auto; aspect-ratio:4 / 3; background:#171a17; border-radius:.6rem;
-}
-</style></head><body><header><div class="container nav"><a class="brand" href="index.html"><div class="brand-logo"><img src="assets/logo.webp" alt="DLZ_EXOTICS logo"></div><div><h1>DLZ_EXOTICS</h1><p>Ball Python Projects</p></div></a><nav><a href="index.html" class="">Home</a><a href="available.html" class="">Available</a><a href="projects.html" class="active">Projects</a><a href="about.html" class="">About</a><a href="terms.html" class="">Terms</a><a href="contact.html" class="">Contact</a></nav></div></header><main><section class="page-header"><div class="container"><span class="eyebrow">Breeding Projects</span><h2>Current breeding projects & clutch updates</h2><p class="lead">Follow active and completed DLZ_EXOTICS breeding projects.</p></div></section><section class="container" id="synced-projects" hidden aria-label="Projects linked from the DLZ app"></section><p class="container" id="projects-status" role="status">Loading projects…</p></main><footer>© 2026 DLZ_EXOTICS. Ball python projects, availability, and pricing subject to change.</footer><script>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Projects | DLZ_EXOTICS</title><link rel="stylesheet" href="assets/style.css"><style>.pj-root{--dh-bg:#050505;--dh-card:#111111;--dh-text:#fff;--dh-muted:#ccc;--dh-accent:#d4af37;--dh-border:rgba(255,255,255,.15);--dlz-texture:repeating-linear-gradient(128deg,transparent 0 7px,#8b7755 8px,#1b1710 9px);--dlz-texture-opacity:.11}
+.pj-root{min-height:100dvh;background:var(--dh-bg);color:var(--dh-text);font-family:system-ui,sans-serif}.pj-shell,.pj-shell *{box-sizing:border-box}.pj-shell{max-width:900px;margin:auto;padding:24px 16px calc(140px + env(safe-area-inset-bottom));display:grid;gap:16px}.pj-shell h1,.pj-shell h2{font-family:Georgia,serif;font-weight:400;overflow-wrap:anywhere;margin:6px 0}.pj-shell h1{font-size:clamp(30px,6vw,46px)}.pj-shell h2{font-size:26px}.pj-shell p{color:var(--dh-muted);line-height:1.55;overflow-wrap:anywhere}.pj-shell small{color:var(--dh-accent);font-size:11px;letter-spacing:1.5px;font-weight:750}.pj-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pj-card{background:var(--dh-card);border:1px solid var(--dh-border);border-radius:24px;padding:18px;min-width:0;overflow-wrap:anywhere}.pj-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px}.pj-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--dlz-texture);opacity:var(--dlz-texture-opacity)}.pj-hero img{width:74px;height:74px;object-fit:contain;border-radius:16px}.pj-shell button,.pj-shell input,.pj-shell textarea,.pj-shell select,.pj-button{font:inherit;border:1px solid color-mix(in srgb,var(--dh-accent) 50%,transparent);background:var(--dh-bg);color:var(--dh-text);border-radius:12px;padding:12px;min-height:44px;min-width:0}.pj-shell button,.pj-button{cursor:pointer;text-decoration:none;font-weight:650}.pj-shell button:disabled{opacity:.5;cursor:not-allowed}.pj-shell :focus-visible{outline:2px solid var(--dh-accent);outline-offset:2px}.pj-shell input,.pj-shell textarea,.pj-shell select{width:100%;font-size:16px}.pj-shell fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}.pj-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pj-shell label{display:grid;gap:6px;min-width:0;font-size:13px}.pj-edit-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.pj-edit-gallery>div{display:grid;gap:6px}.pj-edit-gallery img{width:100%;height:110px;object-fit:contain;background:#080808}.pj-list{display:grid;gap:18px}.pj-gallery{border:1px solid var(--dh-border);border-radius:18px;overflow:hidden;margin-bottom:16px}.pj-stage{position:relative;aspect-ratio:4/3;background:#080808;touch-action:pan-y}.pj-shell .pj-photo{width:100%;height:100%;padding:0;border:0;background:#080808;border-radius:0;display:block}.pj-stage img{width:100%;height:100%;object-fit:contain;display:block}.pj-shell .pj-prev,.pj-shell .pj-next{position:absolute;top:50%;transform:translateY(-50%);background:#000b;color:white;padding:0;width:44px;font-size:28px}.pj-prev{left:8px}.pj-next{right:8px}.pj-count{position:absolute;bottom:8px;right:8px;background:#000b;color:white;border-radius:20px;padding:5px 10px;pointer-events:none}.pj-thumbs{display:flex;gap:6px;overflow:auto;padding:8px}.pj-shell .pj-thumbs button{flex:0 0 56px;width:56px;height:56px;padding:2px}.pj-thumbs img{width:100%;height:100%;object-fit:contain}.pj-thumbs button[aria-pressed=true]{border:2px solid var(--dh-accent)}.pj-placeholder{min-height:140px;height:100%;display:grid;place-items:center;color:var(--dh-muted)}.pj-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.pj-stats>div{display:grid;text-align:center;padding:12px 4px;border:1px solid var(--dh-border);border-radius:14px;background:var(--dh-bg);gap:4px}.pj-stats strong{color:var(--dh-accent);font-size:24px}.pj-stats span{font-size:12px;color:var(--dh-muted)}.pj-shell progress{width:100%;height:10px;accent-color:var(--dh-accent)}.pj-status{color:#c8f7d8;background:#153a28;border-radius:20px;padding:5px 10px;font-size:12px}.pj-description{white-space:pre-wrap}.pj-actions>*{flex:1 1 125px}.pj-shell .pj-danger{color:#ff8896;border-color:#a94150}.pj-viewer{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#080808;color:white;border:0;padding:16px;overflow:hidden}.pj-viewer[open]{display:flex;flex-direction:column;gap:12px}.pj-viewer::backdrop{background:#000}.pj-viewer button{background:#191919;color:white;border-color:#777}.pj-full{flex:1;min-height:0;overflow:hidden;touch-action:pan-y}.pj-full img{width:100%;height:100%;object-fit:contain;display:block}.pj-full[data-zoom=true]{overflow:auto;touch-action:pan-x pan-y}.pj-full[data-zoom=true] img{width:200%;height:200%;max-width:none}.pj-root[data-effect=ice]{--dlz-rgb-color:#38bdf8!important}.pj-root[data-effect=inferno]{--dlz-rgb-color:#ff8520!important}.pj-root[data-effect=aurora]{--dlz-rgb-color:#23e8b0!important}.pj-root[data-effect=rainbow]{--dlz-rgb-color:#a855f7!important}.pj-root[data-motion=on][data-effect=breathing][data-gallery=on] .ts-rgb-gallery{animation:dlz-rgb-breathe var(--dlz-speed) ease-in-out infinite}@media(max-width:480px){.pj-fields{grid-template-columns:1fr}.pj-card{padding:14px}}@media(prefers-reduced-motion:reduce){.pj-root .ts-rgb-gallery{animation:none!important}}
+.pj-shell[hidden],.pj-shell [hidden]{display:none!important}.pj-shell img{max-width:none}.pj-tabs{justify-content:flex-start}.pj-tabs [aria-pressed=true]{border-color:var(--dh-accent);color:var(--dh-accent)}.pj-shell .pj-original{font-size:13px;min-height:44px;display:inline-flex;align-items:center}.pj-shell .pj-photo:focus-visible{outline-offset:-3px}.pj-thumbs button{background:#080808}.pj-full{width:100%;overscroll-behavior:contain}.pj-count{font-size:13px}@media(max-width:480px){.pj-shell{padding-bottom:40px}.pj-viewer .pj-row{gap:6px}.pj-viewer .pj-row button{padding:8px}}</style></head><body><header><div class="container nav"><a class="brand" href="index.html"><div class="brand-logo"><img src="assets/logo.webp" alt="DLZ_EXOTICS logo"></div><div><h1>DLZ_EXOTICS</h1><p>Ball Python Projects</p></div></a><nav><a href="index.html" class="">Home</a><a href="available.html" class="">Available</a><a href="projects.html" class="active">Projects</a><a href="about.html" class="">About</a><a href="terms.html" class="">Terms</a><a href="contact.html" class="">Contact</a></nav></div></header><main class="pj-root dlz-appearance" data-effect="off">
+<section class="pj-shell">
+<header class="pj-row"><div><small>DLZ_EXOTICS / BREEDING COLLECTION</small><h1 id="projects-heading">Breeding projects</h1></div><a class="pj-button" href="index.html">Home</a></header>
+<section class="pj-card pj-hero"><div><small>BREEDING PROGRAM</small><h2 id="projects-summary">Public projects</h2><p>Explore our public pairings and project photos.</p></div><img src="assets/logo.webp" alt="DLZ Exotics"></section>
+<div class="pj-row pj-tabs" aria-label="Project status"><button type="button" data-state="Active" aria-pressed="false">Active projects</button><button type="button" data-state="Finished" aria-pressed="false">Finished projects</button></div>
+<input id="project-search" type="search" aria-label="Search projects" placeholder="Search pairings or genetics…">
+<div id="projects-notice" class="pj-card" role="status">Loading projects…</div>
+<div id="projects-cards" class="pj-list"></div>
+<dialog class="pj-viewer" id="public-project-viewer" aria-labelledby="viewer-title">
+<div class="pj-row"><strong id="viewer-title"></strong><button id="viewer-close" type="button" autofocus>Close</button></div>
+<div class="pj-full" id="viewer-frame"><img id="viewer-image" alt=""></div>
+<div class="pj-row"><button id="viewer-prev" type="button">Previous</button><button id="viewer-zoom" type="button" aria-pressed="false">Zoom 2×</button><button id="viewer-next" type="button">Next</button><a id="viewer-original" class="pj-button pj-original" target="_blank" rel="noopener noreferrer">Open original</a></div>
+</dialog>
+</section></main>
+<footer>© 2026 DLZ_EXOTICS. Ball python projects, availability, and pricing subject to change.</footer>
+<script>
 const siteEndpoint="https://lglxqupncxrmijeullxk.supabase.co";
 const siteKey="sb_publishable_We0-vISMZQOMlsQVmboksQ_OcaSuPTk";
-const siteProjects=document.getElementById("synced-projects");
-const publishedPairings={"78210da6-244a-4eac-9602-33e41b7e2531":"Spider × Ivory","0f41113b-67d3-4c33-887a-be33efa5caa5":"Banana Pied × Champagne Het Pied","664b071b-af92-4abc-832c-ce0ca9b594e6":"Pied × Orange Dream Pied"};
-const projectsStatus=document.getElementById("projects-status");
+
 const lightweightPhotos=new Set(["60f7871bcfc8b1de54268a54","eebac7df3073c06d38c489f6","be73cb9403ce2751af028639","19fd93a461a174419d8af2b7","52f1ae01dfdb225986c7b16d","f12e2aa80d945de381203ca5"]);
-async function assignProjectPhoto(image,original){
- try {
-  const buffer=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(original));
-  const id=Array.from(new Uint8Array(buffer).subarray(0,12),n=>n.toString(16).padStart(2,"0")).join("");
-  image.src=lightweightPhotos.has(id)?"https://app.dlzexotics.com/api/website-project-photo?asset="+id:original;
- } catch {
-  // Avoid preloading large originals if the browser cannot use the thumbnail lookup.
-  image.alt += " — tap the photo frame to open the original";
- }
+const publishedPairings={"78210da6-244a-4eac-9602-33e41b7e2531":"Spider × Ivory","0f41113b-67d3-4c33-887a-be33efa5caa5":"Banana Pied × Champagne Het Pied","664b071b-af92-4abc-832c-ce0ca9b594e6":"Pied × Orange Dream Pied"};
+const notice=document.getElementById("projects-notice"), cards=document.getElementById("projects-cards");
+const search=document.getElementById("project-search"), tabs=[...document.querySelectorAll(".pj-tabs button")];
+const viewer=document.getElementById("public-project-viewer"), viewerFrame=document.getElementById("viewer-frame");
+const zoom=document.getElementById("viewer-zoom"), viewerImage=document.getElementById("viewer-image");
+let allProjects=[],selected=null,lastProjects=null,fetching=false,shownGallery=null;
+const imgEpoch=new WeakMap();
+function element(tag,value,className){const e=document.createElement(tag);if(value)e.textContent=value;if(className)e.className=className;return e;}
+function button(label,cls){const b=element("button",label,cls);b.type="button";return b;}
+function nameFor(p){return typeof p.title==="string"&&p.title.trim()?p.title:"DLZ Exotics project";}
+function pairingFor(p){return Object.hasOwn(publishedPairings,p.id)?publishedPairings[p.id]:"";}
+function validPhotos(project){
+ return [...new Set((Array.isArray(project.image_urls)?project.image_urls:[]).flatMap(src=>{
+  if(typeof src!=="string")return [];
+  try{const u=new URL(src);return u.protocol==="https:"&&u.hostname.endsWith(".supabase.co")&&!u.username&&!u.password&&u.pathname.startsWith("/storage/v1/object/public/project-images/")?[u.href]:[];}catch{return [];}
+ }))].slice(0,30);
 }
-let fetching=false,lastProjects=null;
-function element(kind,value,className){const e=document.createElement(kind);if(value)e.textContent=value;if(className)e.className=className;return e;}
-function drawProjects(rows){
- const f=document.createDocumentFragment();
- for(const [state,label] of [["Active","Active Projects"],["Finished","Completed Projects"]]){
-  const matching=rows.filter(p=>p.status===state);
-  if(!matching.length)continue;
-  f.append(element("h2",label));
-  const group=element("div",null,"cards");
-  for(const p of matching){
-   const card=element("article",null,"card"),body=element("div",null,"card-body");
-   body.append(element("span",state==="Finished"?"Completed":"Active","final-badge"),element("h3",p.title||"DLZ Exotics project"));
-   if(Object.hasOwn(publishedPairings,p.id))body.append(element("p",publishedPairings[p.id],"project-pairing"));
-   const images=element("div",null,"project-photo-grid");
-   for(const src of Array.isArray(p.image_urls)?p.image_urls:[]){
-    try{
-     const photo=new URL(src);
-     if(photo.protocol!=="https:"||!photo.pathname.startsWith("/storage/v1/object/public/project-images/"))continue;
-     const link=element("a");link.href=photo.href;link.target="_blank";link.rel="noopener noreferrer";
-     const image=element("img");image.loading="lazy";image.decoding="async";image.alt=p.title+" project photo";
-     link.append(image);images.append(link);void assignProjectPhoto(image,photo.href);
-    }catch{}
-   }
-   if(images.childElementCount)body.append(images);
-   card.append(body);group.append(card);
-  }
-  f.append(group);
- }
- siteProjects.replaceChildren(f);siteProjects.hidden=!rows.length;
- projectsStatus.hidden=!!rows.length;
- if(!rows.length)projectsStatus.textContent="No public projects to show yet.";
+async function showImage(img,original,alt){
+ const token=(imgEpoch.get(img)||0)+1;imgEpoch.set(img,token);img.alt=alt;img.removeAttribute("src");img.decoding="async";
+ try{
+  const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(original));
+  const id=Array.from(new Uint8Array(b).subarray(0,12),n=>n.toString(16).padStart(2,"0")).join("");
+  if(imgEpoch.get(img)!==token)return;
+  img.src=lightweightPhotos.has(id)?"https://app.dlzexotics.com/api/website-project-photo?asset="+id:original;
+ }catch{if(imgEpoch.get(img)===token)img.alt=alt+" — open original";}
 }
+function resetZoom(){viewerFrame.dataset.zoom="false";zoom.setAttribute("aria-pressed","false");zoom.textContent="Zoom 2×";viewerFrame.scrollTo(0,0);}
+function updateViewer(){
+ if(!shownGallery)return;
+ const {name,photos,index}=shownGallery,original=photos[index];resetZoom();
+ document.getElementById("viewer-title").textContent=name+" · "+(index+1)+"/"+photos.length;
+ document.getElementById("viewer-original").href=original;
+ document.getElementById("viewer-prev").hidden=document.getElementById("viewer-next").hidden=photos.length<2;
+ void showImage(viewerImage,original,name+", photo "+(index+1));
+}
+document.getElementById("viewer-close").addEventListener("click",()=>viewer.close());
+document.getElementById("viewer-prev").addEventListener("click",()=>shownGallery?.step(-1));
+document.getElementById("viewer-next").addEventListener("click",()=>shownGallery?.step(1));
+viewer.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();shownGallery?.step(e.key==="ArrowRight"?1:-1);}
+});
+viewer.addEventListener("close",()=>{const opener=shownGallery?.opener;shownGallery=null;imgEpoch.set(viewerImage,(imgEpoch.get(viewerImage)||0)+1);viewerImage.removeAttribute("src");if(opener?.isConnected)opener.focus();});
+zoom.addEventListener("click",()=>{if(!shownGallery)return;const on=viewerFrame.dataset.zoom!=="true";viewerFrame.dataset.zoom=String(on);zoom.setAttribute("aria-pressed",String(on));zoom.textContent=on?"Reset zoom":"Zoom 2×";});
+function gallery(project){
+ const name=nameFor(project),photos=validPhotos(project);
+ if(!photos.length)return element("div","No project photos yet","pj-placeholder");
+ const root=element("div",null,"pj-gallery"),stage=element("div",null,"pj-stage"),opener=button(null,"pj-photo");
+ opener.setAttribute("aria-label","Open full-screen photo for "+name);
+ const img=element("img"),prev=button("‹","pj-prev"),next=button("›","pj-next"),counter=element("span",null,"pj-count"),thumbs=element("div",null,"pj-thumbs");
+ counter.setAttribute("aria-live","polite");img.loading="lazy";opener.append(img);stage.append(opener,prev,next,counter);root.append(stage,thumbs);
+ let touch=null,suppress=0;
+ const g={name,photos,index:0,opener,step(delta){select(g.index+delta);}};
+ function select(n){
+  g.index=(n+photos.length)%photos.length;
+  void showImage(img,photos[g.index],name+", photo "+(g.index+1));
+  counter.textContent=(g.index+1)+" / "+photos.length;
+  for(const [i,t] of [...thumbs.children].entries())t.setAttribute("aria-pressed",String(i===g.index));
+  if(shownGallery===g)updateViewer();
+ }
+ prev.hidden=next.hidden=photos.length<2;
+ prev.setAttribute("aria-label","Previous photo for "+name);next.setAttribute("aria-label","Next photo for "+name);
+ prev.addEventListener("click",()=>g.step(-1));next.addEventListener("click",()=>g.step(1));
+ opener.addEventListener("click",()=>{if(Date.now()>suppress&&!viewer.open){shownGallery=g;updateViewer();viewer.showModal();}});
+ stage.addEventListener("touchstart",e=>{touch=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;},{passive:true});
+ stage.addEventListener("touchend",e=>{const t=e.changedTouches[0],a=touch;touch=null;if(!t||!a)return;const dx=t.clientX-a[0],dy=t.clientY-a[1];if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){suppress=Date.now()+500;g.step(dx<0?1:-1);}},{passive:true});
+ photos.forEach((photo,i)=>{const t=button();t.setAttribute("aria-label","Photo "+(i+1)+" of "+name);const thumbnail=element("img");thumbnail.loading="lazy";void showImage(thumbnail,photo,name+", thumbnail "+(i+1));t.append(thumbnail);t.addEventListener("click",()=>select(i));thumbs.append(t);});
+ select(0);return root;
+}
+function render(){
+ if(!selected)return;
+ const finished=selected==="Finished",label=finished?"Finished projects":"Active projects";
+ const projects=allProjects.filter(p=>p.status===selected);
+ const filter=search.value.trim().toLowerCase();
+ const matches=projects.filter(p=>(nameFor(p)+" "+pairingFor(p)).toLowerCase().includes(filter));
+ document.getElementById("projects-heading").textContent=label;
+ document.getElementById("projects-summary").textContent=projects.length+" "+label.toLowerCase();
+ tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.state===selected)));
+ notice.hidden=matches.length>0;notice.textContent=projects.length?"No matching projects.":"No "+selected.toLowerCase()+" projects listed yet.";
+ const batch=document.createDocumentFragment();
+ for(const p of matches){
+  const card=element("article",null,"pj-card ts-rgb-card"),heading=element("div",null,"pj-row"),title=element("div");
+  title.append(element("small",finished?"COMPLETED PROJECT":"ACTIVE PROJECT"),element("h2",nameFor(p)));
+  heading.append(title,element("span",p.status,"pj-status"));card.append(gallery(p),heading);
+  if(pairingFor(p)){const pairing=element("p");pairing.append(element("strong","Pairing:"),document.createTextNode(" "+pairingFor(p)));card.append(pairing);}
+  batch.append(card);
+ }
+ cards.replaceChildren(batch);
+}
+search.addEventListener("input",render);
+tabs.forEach(t=>t.addEventListener("click",()=>{selected=t.dataset.state;render();}));
 async function loadProjects(){
- if(fetching||document.hidden)return;
+ if(fetching||document.hidden||viewer.open)return;
  fetching=true;
  try{
-  const r=await fetch(siteEndpoint+"/rest/v1/website_project_cards?select=id,title,status,image_urls&order=display_order.asc.nullslast,title.asc,id.asc&limit=100",{cache:"no-store",headers:{apikey:siteKey}});
-  if(!r.ok)throw new Error("Feed unavailable");
-  const rows=await r.json();
-  if(!Array.isArray(rows))throw new Error("Invalid project feed");
-  const signature=JSON.stringify(rows);
-  if(signature!==lastProjects){drawProjects(rows);lastProjects=signature;}
- }catch{
-  drawProjects([]);lastProjects=null;
-  projectsStatus.textContent="Projects couldn’t load. Please try again shortly.";
- }finally{fetching=false;}
+  const response=await fetch(siteEndpoint+"/rest/v1/website_project_cards?select=id,title,status,image_urls&order=display_order.asc.nullslast,title.asc,id.asc&limit=100",{cache:"no-store",headers:{apikey:siteKey}});
+  if(!response.ok)throw Error("Feed unavailable");
+  const rows=await response.json();
+  if(!Array.isArray(rows))throw Error("Invalid project feed");
+  const list=rows.filter(p=>p&&["Active","Finished"].includes(p.status));
+  const signature=JSON.stringify(list);
+  if(signature!==lastProjects||!selected){
+   allProjects=list;lastProjects=signature;
+   if(!selected){const requested=new URLSearchParams(location.search).get("view");selected=requested==="finished"?"Finished":requested==="active"||list.some(p=>p.status==="Active")?"Active":"Finished";}
+   render();
+  }
+ }catch{if(lastProjects===null){notice.hidden=false;notice.textContent="Projects couldn’t load. Please try again shortly.";}}
+ finally{fetching=false;}
 }
 void loadProjects();setInterval(loadProjects,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)void loadProjects();});
 </script></body></html>
